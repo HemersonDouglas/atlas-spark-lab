@@ -1,0 +1,10 @@
+FROM atlas-spark:3.5.8
+
+USER root
+
+WORKDIR /opt/spark
+
+COPY --chown=spark:spark jobs/smoke_tests/credit_operations.py \
+    /opt/spark/jobs/smoke_tests/credit_operations.py
+
+USER spark

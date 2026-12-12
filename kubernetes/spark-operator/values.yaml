@@ -1,0 +1,53 @@
+# Atlas Data Platform
+# ADP-012 - Spark Operator on Kubernetes
+# Helm Chart: 2.2.1
+# Environment: Local Development
+
+controller:
+  replicas: 1
+
+  workers: 2
+
+  logLevel: info
+
+  leaderElection:
+    enable: true
+
+  serviceAccount:
+    create: true
+
+  rbac:
+    create: true
+
+webhook:
+  enable: true
+
+  replicas: 1
+
+  failurePolicy: Fail
+
+  serviceAccount:
+    create: true
+
+  rbac:
+    create: true
+
+spark:
+  jobNamespaces:
+    - processing
+
+  serviceAccount:
+    create: true
+
+  rbac:
+    create: true
+
+prometheus:
+  metrics:
+    enable: true
+
+  podMonitor:
+    create: false
+
+certManager:
+  enable: false
